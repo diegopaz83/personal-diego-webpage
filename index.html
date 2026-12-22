@@ -407,6 +407,20 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 @keyframes blink { 50% { opacity: .2; } }
 @media (max-width: 860px) { .ask .grid { grid-template-columns: 1fr; gap: 28px; } .chat-log { height: 320px; } }
 @media (prefers-reduced-motion: reduce) { .chat-log { scroll-behavior: auto; } .typing::after { animation: none; } }
+/* Liquid "Ask me" orb */
+.orb { display: flex; align-items: center; gap: 4px; margin: -22px 0 0 -30px; text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.orb canvas { width: 270px; height: 270px; flex: none; display: block; }
+.orb-q { position: relative; width: 190px; min-height: 84px; display: grid; align-content: center; gap: 6px; font-weight: 600; font-size: 17px; line-height: 1.3; }
+.orb-q small { font-family: var(--mono); font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.orb-q .t { min-height: 2.6em; }
+.orb-q .t::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.15em; background: var(--accent); animation: caret 1s steps(2) infinite; }
+.orb:focus-visible { outline-offset: -14px; border-radius: 40px; }
+@keyframes caret { 50% { opacity: 0; } }
+.flood { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 999; pointer-events: none; }
+.ask { scroll-margin-top: 40px; }
+.ask h2 { font-family: var(--display); font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.02em; margin: 12px 0 18px; }
+@media (max-width: 900px) { .orb { margin-left: -26px; } .orb canvas { width: 214px; height: 214px; } .orb-q { width: auto; flex: 1; min-width: 0; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .orb-q .t::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -577,7 +591,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
       <p class="big">For 18+ years I've connected <mark>engineering</mark>, <mark>data</mark> and <mark>executive strategy</mark>. Today I lead how companies adopt <mark>AI</mark>: the strategy, the agents and automations that do real work, and the governance that keeps them safe and useful.</p>
       <div class="side">
         <p>Available for consulting engagements and for technology leadership roles across North and Latin America. Open to relocating to the United States.</p>
-        <a class="round magnetic" href="#ask">Ask me</a>
+        <a class="orb" id="orb" href="#ask" aria-label="Ask me: open the chat with a question about my work"><canvas aria-hidden="true"></canvas><span class="orb-q" aria-hidden="true"><small>Tap to ask</small><span class="t"></span></span></a>
       </div>
     </div>
   </section>
@@ -623,7 +637,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
               <dl>
                 <div><dt>The problem</dt><dd>A compliance consultancy tracked new Colombian regulations by hand for enterprise clients in oil &amp; gas, energy and the public sector. Relevant changes were found late, or missed.</dd></div>
                 <div><dt>What I built</dt><dd>An MVP platform: scheduled n8n workflows scrape official sources, an AI agent with structured output classifies each norm by topic and impact, results land in a governed table, and a web app alerts each client on what applies to them.</dd></div>
-                <div><dt>Impact</dt><dd>Monitoring moved from manual reading to an automated daily feed that a consultant reviews and approves.</dd></div>
+                <div><dt>Impact</dt><dd>Built to replace manual reading with an automated feed that a consultant can review. Currently an MVP.</dd></div>
               </dl>
               <div class="mets"><div class="met"><b>Daily</b><span>Automated ingestion</span></div><div class="met"><b>AI</b><span>Classification with structured output</span></div><div class="met"><b>Human</b><span>Consultant approves before alerts</span></div></div>
               <div class="stack"><span>n8n</span><span>AI Agent</span><span>Apps Script</span><span>Google Sheets</span><span>Web App</span></div>
@@ -639,7 +653,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
               <dl>
                 <div><dt>The problem</dt><dd>A fashion wholesaler answered the same order questions every day (status, picking, packing, stock) by digging through Microsoft Dynamics 365 Business Central screens.</dd></div>
                 <div><dt>What I built</dt><dd>An agent architecture where Claude reads Business Central through an MCP server, backed by a standard read view for order fulfillment. An n8n + WhatsApp layer lets the team ask in plain language. Everything runs in a sandbox first, with interactive sign-in and no secrets in the flow.</dd></div>
-                <div><dt>Impact</dt><dd>Recurring order questions answered in seconds from a chat, without opening the ERP.</dd></div>
+                <div><dt>Impact</dt><dd>Designed so the team gets recurring order answers from a chat, without opening the ERP. Currently in sandbox.</dd></div>
               </dl>
               <div class="mets"><div class="met"><b>3</b><span>Areas scoped: Sales, Purchasing, Finance</span></div><div class="met"><b>MCP</b><span>Standard tool access to the ERP</span></div><div class="met"><b>0</b><span>Writes to production</span></div></div>
               <div class="stack"><span>Claude API</span><span>MCP</span><span>Business Central</span><span>n8n</span><span>WhatsApp</span></div>
@@ -655,7 +669,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
               <dl>
                 <div><dt>The problem</dt><dd>A modular-home builder ran quality inspections on paper and photos scattered across phones, so defects were hard to track and close.</dd></div>
                 <div><dt>What I built</dt><dd>A progressive web app for inspectors: checklists per unit, photo evidence, defect status and reports, on Firebase. Now exploring an AI agent that drafts findings from the evidence.</dd></div>
-                <div><dt>Impact</dt><dd>Used daily by the inspection team; one source of truth for every unit's defects.</dd></div>
+                <div><dt>Impact</dt><dd>In use by the inspection team, with evidence and defects kept in one place.</dd></div>
               </dl>
               <div class="mets"><div class="met"><b>PWA</b><span>Works on any phone, no app store</span></div><div class="met"><b>1</b><span>Source of truth per unit</span></div><div class="met"><b>AI</b><span>Agent drafting findings (in progress)</span></div></div>
               <div class="stack"><span>Firebase</span><span>PWA</span><span>JavaScript</span><span>AI agents</span></div>
@@ -844,8 +858,8 @@ RETURN SWITCH( TRUE(),
       <div>
         <div class="eyebrow">Ask me</div>
         <h2>Skip the CV. Just ask.</h2>
-        <p>Recruiters and clients ask me the same things: what I've built with AI, how I work, whether I can relocate. Type a question or pick one.</p>
-        <p class="note">Answers come from my own notes, written by me. No data leaves your browser.</p>
+        <p>What I've built with AI, how I work, whether I can relocate. Type a question or pick one.</p>
+        <p class="note">Prepared answers, not a live AI. No data leaves your browser.</p>
       </div>
       <div class="chat">
         <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation"></div>
@@ -1076,16 +1090,16 @@ RETURN SWITCH( TRUE(),
 <script>
 (function () {
   var KB = [
-    { k: 'ai agent agents llm claude mcp gpt agente agentes ia built build construido', a: 'I build agents that work inside real systems. Example: Claude reading a Business Central ERP through MCP, so a wholesale team asks about orders from WhatsApp instead of opening the ERP. Another: an AI agent that classifies new regulations every day for a compliance consultancy. See <a href="#work">Selected work</a>.' },
+    { k: 'ai agent agents llm claude mcp gpt agente agentes ia built build construido', a: 'I build agents that work inside real systems. Example: Claude reading a Business Central ERP through MCP, so a wholesale team can ask about orders from WhatsApp instead of opening the ERP (in sandbox today). Another: an MVP where an AI agent classifies new regulations for a compliance consultancy. See <a href="#work">Selected work</a>.' },
     { k: 'n8n automation workflow automatizacion flujos orchestration zapier make', a: 'n8n is my default for orchestration: scheduled ingestion, HTTP and scraping, an AI step with structured output, then a write to the system of record and an alert. I keep a human approval step wherever a mistake would be expensive.' },
     { k: 'power bi dax powerbi bi dashboard tablero modelo model star schema semantic fabric reporte report', a: 'Power BI is home ground: star schemas, advanced DAX, row-level security, time intelligence and governed executive cockpits for finance, operations, sales and supply chain. I also rebuild messy models, for example replacing hundreds of junk measures with a clean, documented set.' },
-    { k: 'strategy roadmap estrategia adoption governance gobierno change cambio transformation transformacion digital', a: 'I start with governed data, then pick AI use cases by value and risk, run a pilot with a baseline, and scale only what moves a metric. Adoption is designed in from day one: champions, training and clear ownership.' },
-    { k: 'us usa united states relocate relocation visa move estados unidos reubicar mudarse remote remoto timezone zona horaria', a: 'Yes. I am open to relocating to the United States and to remote roles now. I work in UTC−5, which matches US Eastern time in winter and is one hour off in summer, and I work in English daily.' },
+    { k: 'drive strategy roadmap estrategia adoption governance gobierno change cambio transformation transformacion digital', a: 'I start with governed data, then pick AI use cases by value and risk, run a pilot with a baseline, and scale only what moves a metric. Adoption is designed in from day one: champions, training and clear ownership.' },
+    { k: 'us usa united states relocate relocation visa move estados unidos reubicar mudarse remote remoto timezone zona horaria', a: 'Yes. I am open to relocating to the United States and to remote roles now. I work in UTC−5, which matches US Eastern time in winter and is one hour off in summer.' },
     { k: 'english ingles language idioma spanish espanol bilingual bilingue', a: 'I work in English and Spanish. My clients span North and Latin America.' },
     { k: 'experience years experiencia anos background career carrera trayectoria', a: '18+ years: electronic engineering, then industrial automation (SCADA, telemetry), then enterprise BI, agile delivery leadership, digital transformation, and now AI strategy and agents. See <a href="#career">Career path</a>.' },
     { k: 'education degree master masters study estudios universidad university certification certificacion scrum pmp', a: 'Master’s in Digital Transformation & Business Development (University of Barcelona), Electronic Engineer (Universidad del Valle), licensed engineer in Colombia, Scrum Master and Product Owner (CertiProf), Design Thinking, PMBOK preparation, and Enterprise AI & ML Management. See <a href="#credentials">Credentials</a>.' },
-    { k: 'role roles hire hiring job position full time cargo empleo trabajo contratar looking busca', a: 'I am looking for AI strategy or digital transformation leadership roles (Head of AI, Director of Digital Transformation, Data & AI lead), and I also take consulting engagements. <a href="#contact">Send me a note</a> with the role.' },
-    { k: 'consulting consultoria engagement price pricing rate tarifa cost costo precio project proyecto', a: 'For consulting I usually start with a short paid diagnostic (2–3 weeks) that ends with a prioritized roadmap and one working pilot, then move to fixed-scope sprints. <a href="#contact">Tell me about your challenge</a> and I reply by email.' },
+    { k: 'role roles hire hiring job position full time cargo empleo trabajo contratar looking busca', a: 'I am looking for AI strategy or digital transformation leadership roles and I also take consulting engagements. <a href="#contact">Send me a note</a> with the role.' },
+    { k: 'consulting consultoria engagement price pricing rate tarifa cost costo precio project proyecto', a: 'It depends on scope. <a href="#contact">Tell me about your challenge</a> and I reply by email.' },
     { k: 'stack tools tech technology herramientas tecnologias sql python javascript firebase code coding vibe', a: 'Daily stack: Power BI, DAX, SQL, Power Query, n8n, Claude and the Claude API, MCP, Google Apps Script, Firebase, HTML/CSS/JS. I vibe-code tools with Claude Code and ship them on GitHub. This site is one of them.' },
     { k: 'industry industries sector sectors oil gas energy manufacturing industria fashion retail public', a: 'Oil & gas and energy, manufacturing and industrial plants, fashion wholesale and retail, construction, consulting and the public sector.' },
     { k: 'contact email whatsapp linkedin contacto correo reach', a: 'Email <a href="mailto:diegopaz83@gmail.com">diegopaz83@gmail.com</a>, <a href="https://www.linkedin.com/in/diegopaz83" target="_blank" rel="noopener">LinkedIn</a>, or the <a href="#contact">form below</a>.' },
@@ -1093,7 +1107,7 @@ RETURN SWITCH( TRUE(),
     { k: 'where location located based city ciudad colombia cali donde', a: 'I am based in Cali, Colombia (UTC−5), and open to relocating to the US.' },
     { k: 'hi hello hola hey buenas', a: 'Hi! Ask me about AI agents, Power BI, n8n, my experience, or relocating to the US.' }
   ];
-  var CHIPS = ['What AI agents have you built?', 'Can you relocate to the US?', 'How strong are you in Power BI?', 'How do you price consulting?'];
+  var CHIPS = ['What AI agents have you built?', 'Can you relocate to the US?', 'How strong are you in Power BI?', 'How do you drive AI adoption?'];
   var log = document.getElementById('chatLog'), form = document.getElementById('chatForm'), input = document.getElementById('chatIn'), chips = document.getElementById('chatChips');
   if (!log) return;
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' '); }
@@ -1114,9 +1128,137 @@ RETURN SWITCH( TRUE(),
     var t = add('', 'bot typing');
     setTimeout(function () { t.className = 'msg bot'; t.innerHTML = answer(q); log.scrollTop = log.scrollHeight; }, 450);
   }
+  window.askDiego = ask;
   CHIPS.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c; b.onclick = function () { ask(c); }; chips.appendChild(b); });
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
   add('Hi, I’m Diego. Ask me anything about my work, or pick a question below.', 'bot');
+})();
+</script>
+<script>
+(function () {
+  var orb = document.getElementById('orb'); if (!orb) return;
+  var cv = orb.querySelector('canvas'), cx = cv.getContext('2d'), label = orb.querySelector('.t');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var QS = ['What AI agents have you built?', 'Can you relocate to the US?', 'How strong are you in Power BI?', 'How do you drive AI adoption?', 'Are you open to full-time roles?'];
+  var qi = 0, S = 270, R = 92, N = 56, TAU = Math.PI * 2, busy = false;
+  var off = new Float32Array(N), vel = new Float32Array(N);
+  var level = .3, lv = 0, tilt = 0, tv = 0, stir = .4, hover = false, px = 0, py = 0, near = 0, lastY = scrollY, col = {};
+  function colors() { var c = getComputedStyle(document.documentElement); ['deep', 'deep-fg', 'accent', 'on-accent'].forEach(function (k) { col[k] = c.getPropertyValue('--' + k).trim(); }); }
+  function size() { S = cv.clientWidth; R = S * .34; var d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.height = S * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  colors(); size();
+  addEventListener('resize', function () { size(); if (still) draw(0); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { colors(); if (still) draw(0); });
+
+  function step(t) {
+    var a = Math.atan2(py, px), d = Math.hypot(px, py), i, l, r;
+    for (i = 0; i < N; i++) {
+      var th = i / N * TAU, target = (Math.sin(th * 3 + t * 1.1) + Math.sin(th * 2 - t * .8)) * R * .022;
+      if (near) { var g = Math.cos(th - a); if (g > 0) target += Math.pow(g, 7) * Math.max(-.12, Math.min(.27, d / R - .82)) * R; }
+      l = off[(i + N - 1) % N]; r = off[(i + 1) % N];
+      vel[i] = (vel[i] + (target - off[i]) * .045 + (l + r - 2 * off[i]) * .16) * .9;
+    }
+    for (i = 0; i < N; i++) off[i] += vel[i];
+    var goal = hover ? 1.14 : .36 + Math.sin(t * .6) * .07;
+    lv = (lv + (goal - level) * .016) * .9; level += lv;
+    tv = (tv - tilt * .03) * .955; tilt = Math.max(-.7, Math.min(.7, tilt + tv));
+    stir += (.35 - stir) * .02;
+  }
+  function pathBlob() {
+    var c = S / 2, p = [];
+    for (var i = 0; i < N; i++) { var th = i / N * TAU, r = R + off[i]; p.push([c + Math.cos(th) * r, c + Math.sin(th) * r]); }
+    cx.beginPath(); cx.moveTo((p[N - 1][0] + p[0][0]) / 2, (p[N - 1][1] + p[0][1]) / 2);
+    for (i = 0; i < N; i++) { var n = p[(i + 1) % N]; cx.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + n[0]) / 2, (p[i][1] + n[1]) / 2); }
+    cx.closePath();
+  }
+  function pathLiquid(t, lift, k) {
+    var base = S / 2 + R - level * 2 * R - lift;
+    cx.beginPath(); cx.moveTo(0, S);
+    for (var x = 0; x <= S; x += 5) cx.lineTo(x, base + (x - S / 2) * tilt + (Math.sin(x * .045 + t * 2.2 * k) * 5 + Math.sin(x * .021 - t * 1.5) * 4) * stir * 1.6);
+    cx.lineTo(S, S); cx.closePath();
+  }
+  function text(color) {
+    cx.fillStyle = color; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.font = '700 ' + Math.round(S * .115) + 'px Archivo, "Arial Narrow", system-ui, sans-serif';
+    cx.fillText('Ask me', S / 2 + off[0] * .3, S / 2);
+  }
+  function draw(t) {
+    cx.clearRect(0, 0, S, S);
+    cx.save(); pathBlob(); cx.fillStyle = col.deep; cx.fill(); cx.clip();
+    text(col['deep-fg']);
+    cx.globalAlpha = .35; pathLiquid(t + 2, 9, -1); cx.fillStyle = col.accent; cx.fill(); cx.globalAlpha = 1;
+    pathLiquid(t, 0, 1); cx.fill(); cx.clip();
+    cx.fillStyle = 'rgba(255,255,255,.5)';
+    for (var i = 0; i < 6; i++) { var f = (t * (.16 + i * .03) + i * .37) % 1; cx.beginPath(); cx.arc(S / 2 + Math.sin(i * 2.4 + t * .7) * R * .6, S / 2 + R - f * 2 * R, (1.5 + i % 3) * (1 - f * .4), 0, TAU); cx.fill(); }
+    text(col['on-accent']);
+    cx.restore();
+  }
+
+  var raf = 0, prev = 0, acc = 0;
+  function loop(ms) {
+    raf = requestAnimationFrame(loop);
+    acc += Math.min(50, ms - (prev || ms)); prev = ms;
+    while (acc >= 16) { step(ms / 1000); acc -= 16; }
+    draw(ms / 1000);
+  }
+  function play(on) { if (on && !raf) { prev = 0; raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+  var typer = 0, seen = false;
+  function type() {
+    clearTimeout(typer); var q = QS[qi], n = 0;
+    (function next() {
+      label.textContent = q.slice(0, ++n);
+      typer = setTimeout(n < q.length ? next : advance, n < q.length ? 34 : 2400);
+    })();
+  }
+  function advance() { if (hover || !seen || busy) { typer = setTimeout(advance, 600); return; } qi = (qi + 1) % QS.length; kick(); type(); }
+  function kick() { var k = Math.floor(Math.random() * N); for (var j = -4; j <= 4; j++) vel[(k + j + N) % N] += (5 - Math.abs(j)) * .5; stir = 1.3; tv += .035 * (Math.random() < .5 ? -1 : 1); }
+
+  if (still) { label.textContent = QS[0]; draw(0); if (document.fonts) document.fonts.ready.then(function () { draw(0); }); }
+  else {
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; play(seen); if (seen && !typer) type(); }).observe(orb);
+    addEventListener('pointermove', function (e) {
+      if (!seen || e.pointerType === 'touch') return;
+      var r = cv.getBoundingClientRect(), nx = e.clientX - r.left - S / 2, ny = e.clientY - r.top - S / 2;
+      near = Math.hypot(nx, ny) < R * 1.75 ? 1 : 0;
+      if (near) { tv += Math.max(-.02, Math.min(.02, (nx - px) * .0009)); stir = Math.min(1.6, stir + .02); }
+      px = nx; py = ny;
+    }, { passive: true });
+    addEventListener('scroll', function () { var d = scrollY - lastY; lastY = scrollY; if (seen) { stir = Math.min(1.8, stir + Math.abs(d) * .008); tv += Math.max(-.012, Math.min(.012, d * .0004)); } }, { passive: true });
+    orb.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') hover = true; });
+    orb.addEventListener('pointerleave', function () { hover = false; near = 0; });
+    orb.addEventListener('focus', function () { if (orb.matches(':focus-visible')) hover = true; });
+    orb.addEventListener('blur', function () { hover = false; });
+  }
+
+  function land(q) {
+    document.getElementById('ask').scrollIntoView({ behavior: 'instant', block: 'start' });
+    try { history.pushState(null, '', '#ask'); } catch (e) {}
+    if (matchMedia('(hover: hover)').matches) document.getElementById('chatIn').focus({ preventScroll: true });
+    setTimeout(function () { window.askDiego(q); }, still ? 0 : 420);
+  }
+  orb.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !window.askDiego) return;
+    e.preventDefault(); if (busy) return;
+    var q = QS[qi]; label.textContent = q;
+    if (still) { land(q); return; }
+    busy = true;
+    var r = cv.getBoundingClientRect(), ox = r.left + S / 2, oy = r.top + S / 2, W = innerWidth, H = innerHeight;
+    var f = document.createElement('canvas'); f.className = 'flood'; f.width = W; f.height = H; document.body.appendChild(f);
+    var g = f.getContext('2d'), far = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) * 1.12, t0 = 0, landed = false, IN = 620, OUT = 820;
+    requestAnimationFrame(function fr(ms) {
+      t0 = t0 || ms; var t = ms - t0, x, i; g.clearRect(0, 0, W, H); g.fillStyle = col.accent; g.beginPath();
+      if (t < IN) {
+        var p = t / IN, k = p * p * (3 - 2 * p), rad = R * .9 + (far - R * .9) * k, w = Math.sin(p * Math.PI) * 26;
+        for (i = 0; i <= 90; i++) { var th = i / 90 * TAU, rr = rad + (Math.sin(th * 5 + t * .012) + Math.sin(th * 3 - t * .009)) * w; g.lineTo(ox + Math.cos(th) * rr, oy + Math.sin(th) * rr); }
+      } else {
+        if (!landed) { landed = true; land(q); }
+        var o = Math.min(1, (t - IN) / OUT), top = -60 + (H + 130) * (o * o * (3 - 2 * o));
+        g.moveTo(0, H); for (x = 0; x <= W + 12; x += 12) g.lineTo(x, top + Math.sin(x * .007 + t * .006) * 26 + Math.sin(x * .016 - t * .005) * 14); g.lineTo(W, H);
+      }
+      g.closePath(); g.fill();
+      if (t < IN + OUT) requestAnimationFrame(fr); else { f.remove(); busy = false; hover = false; }
+    });
+  });
 })();
 </script>
 </body>
