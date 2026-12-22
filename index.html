@@ -66,9 +66,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav nav a { text-decoration: none; position: relative; }
 .nav nav a::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); transform: translateX(-50%) scale(0); transition: transform .2s; }
 .nav nav a:hover::after { transform: translateX(-50%) scale(1); }
-@media (max-width: 680px) { .nav nav { display: none; } }
+.menu-btn { display: none; }
+@media (max-width: 680px) {
+  .menu-btn { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin: -10px -8px -10px 0; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; }
+  .menu-btn i { width: 24px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s; }
+  .menu-btn[aria-expanded="true"] i:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+  .nav nav { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: 0; padding: 4px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 600; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; }
+  .nav nav.open { visibility: visible; opacity: 1; transform: none; }
+  .nav nav a { padding: 14px 0; border-top: 1px solid var(--line); }
+  .nav nav a::after { display: none; }
+}
 
 /* Hero */
+.cta { display: inline-block; margin-top: 26px; padding: 14px 26px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 17px; text-decoration: none; transition: background .2s, color .2s; }
+.cta:hover { background: var(--ink); color: var(--bg); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: end; padding-block: 56px 48px; }
 .hero h1 { font-size: clamp(56px, 11vw, 168px); font-weight: 800; font-stretch: 112%; line-height: .9; letter-spacing: -0.035em; }
 .hero h1 .wave { display: inline-block; color: var(--muted); font-weight: 600; }
@@ -548,7 +560,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top">© Diego Paz <small>AI · BI · Transformation</small></a>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a><a href="#values">Values</a><a href="#about">About</a><a href="#ask">Ask me</a><a href="#contact">Contact</a></nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i><i></i></button>
+    <nav id="site-nav" aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a><a href="#values">Values</a><a href="#about">About</a><a href="#ask">Ask me</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -562,6 +575,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
           <span>AI Strategy Lead &amp; Digital Transformation Director<small class="role-sub">Enterprise Power BI · AI agents · n8n automation · Vibe coding</small></span>
         </div>
         <p class="lede">I help companies stop arguing about numbers and <mark>put AI to work</mark>: governed data first, then agents and automations that take the busywork off people's desks. Engineer by training, builder by habit, change leader by choice.</p>
+        <a class="cta" id="hero-contact" href="#contact">Contact me</a>
       </div>
       <div class="portrait-wrap">
         <div class="portrait flip" id="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip the photo to see Diego at the office">
@@ -609,42 +623,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
       </div>
       <div class="cols eyebrow"><span></span><span>Project</span><span>Field</span><span style="text-align:right">Headline result</span><span></span></div>
       <div class="idx">
-        <details data-ill="ill-code" data-cat="ai">
-          <summary><span class="thumb" data-fill="ill-code"></span><h3>This portfolio, vibe-coded with Claude</h3><span class="cat">Vibe coding</span><span class="kpi"><b>Live</b></span><span class="plus" aria-hidden="true"></span></summary>
-          <div class="detail">
-            <div class="gallery">
-              <figure class="shot big"><img src="img/portfolio-1.jpg" width="1200" height="750" alt="Portfolio hero with flip-card photo" loading="lazy"></figure>
-              <figure class="shot"><img src="img/portfolio-2.jpg" width="1200" height="750" alt="Project index with thumbnails" loading="lazy"></figure>
-              <figure class="shot"><img src="img/portfolio-3.jpg" width="1200" height="750" alt="Contact section with message form" loading="lazy"></figure>
-            </div>
-            <div>
-              <dl>
-                <div><dt>The problem</dt><dd>My old site was a generated template that did not show who I am or what I build.</dd></div>
-                <div><dt>What I built</dt><dd>Designed and shipped this site end to end with Claude Code: flip-card hero, project index, a contact form wired to email with an anti-duplicate lock, and automatic publishing from GitHub.</dd></div>
-                <div><dt>Impact</dt><dd>Went from idea to a live, maintainable site I can keep improving in short conversations.</dd></div>
-              </dl>
-              <div class="mets"><div class="met"><b>1</b><span>Working session from blank page to live site</span></div><div class="met"><b>0</b><span>Build steps: plain HTML, CSS and JS</span></div><div class="met"><b>5 min</b><span>Anti-duplicate lock on the form</span></div></div>
-              <div class="stack"><span>Claude Code</span><span>HTML / CSS / JS</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Web3Forms</span></div>
-              <div class="links"><a class="lnk" href="https://github.com/diegopaz83/personal-diego-webpage" target="_blank" rel="noopener">View code ↗</a><a class="lnk" href="https://diegopaz83.github.io/personal-diego-webpage/" target="_blank" rel="noopener">Live demo ↗</a></div>
-            </div>
-          </div>
-        </details>
-        <details data-ill="ill-flow" data-cat="ai">
-          <summary><span class="thumb" data-fill="ill-flow"></span><h3>Legal Radar: AI regulatory monitoring</h3><span class="cat">n8n + AI Agents</span><span class="kpi"><b>Daily</b></span><span class="plus" aria-hidden="true"></span></summary>
-          <div class="detail">
-            <div class="art" data-fill="ill-flow"></div>
-            <div>
-              <dl>
-                <div><dt>The problem</dt><dd>A compliance consultancy tracked new Colombian regulations by hand for enterprise clients in oil &amp; gas, energy and the public sector. Relevant changes were found late, or missed.</dd></div>
-                <div><dt>What I built</dt><dd>An MVP platform: scheduled n8n workflows scrape official sources, an AI agent with structured output classifies each norm by topic and impact, results land in a governed table, and a web app alerts each client on what applies to them.</dd></div>
-                <div><dt>Impact</dt><dd>Built to replace manual reading with an automated feed that a consultant can review. Currently an MVP.</dd></div>
-              </dl>
-              <div class="mets"><div class="met"><b>Daily</b><span>Automated ingestion</span></div><div class="met"><b>AI</b><span>Classification with structured output</span></div><div class="met"><b>Human</b><span>Consultant approves before alerts</span></div></div>
-              <div class="stack"><span>n8n</span><span>AI Agent</span><span>Apps Script</span><span>Google Sheets</span><span>Web App</span></div>
-            </div>
-          </div>
-        </details>
-
         <details data-ill="ill-agent" data-cat="ai">
           <summary><span class="thumb" data-fill="ill-agent"></span><h3>ERP-connected AI agent for sales orders</h3><span class="cat">AI Agents · MCP</span><span class="kpi"><b>ERP + LLM</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
@@ -661,13 +639,29 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
           </div>
         </details>
 
+        <details data-ill="ill-flow" data-cat="ai">
+          <summary><span class="thumb" data-fill="ill-flow"></span><h3>Legal Radar: AI regulatory monitoring</h3><span class="cat">n8n + AI Agents</span><span class="kpi"><b>Daily</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="detail">
+            <div class="art" data-fill="ill-flow"></div>
+            <div>
+              <dl>
+                <div><dt>The problem</dt><dd>A compliance consultancy tracked new Colombian regulations by hand for enterprise clients in oil &amp; gas, energy and the public sector. Relevant changes were found late, or missed.</dd></div>
+                <div><dt>What I built</dt><dd>An MVP platform: scheduled n8n workflows scrape official sources, an AI agent with structured output classifies each norm by topic and impact, results land in a governed table, and a web app alerts each client on what applies to them.</dd></div>
+                <div><dt>Impact</dt><dd>Built to replace manual reading with an automated feed that a consultant can review. Currently an MVP.</dd></div>
+              </dl>
+              <div class="mets"><div class="met"><b>Daily</b><span>Automated ingestion</span></div><div class="met"><b>AI</b><span>Classification with structured output</span></div><div class="met"><b>Human</b><span>Consultant approves before alerts</span></div></div>
+              <div class="stack"><span>n8n</span><span>AI Agent</span><span>Apps Script</span><span>Google Sheets</span><span>Web App</span></div>
+            </div>
+          </div>
+        </details>
+
         <details data-ill="ill-roadmap" data-cat="ai">
           <summary><span class="thumb" data-fill="ill-roadmap"></span><h3>Field quality-inspection PWA with AI</h3><span class="cat">AI product · PWA</span><span class="kpi"><b>In use</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
             <div class="art" data-fill="ill-roadmap"></div>
             <div>
               <dl>
-                <div><dt>The problem</dt><dd>A modular-home builder ran quality inspections on paper and photos scattered across phones, so defects were hard to track and close.</dd></div>
+                <div><dt>The problem</dt><dd>Every modular home needs its inspections, photo evidence and defects tracked until they are closed, unit by unit.</dd></div>
                 <div><dt>What I built</dt><dd>A progressive web app for inspectors: checklists per unit, photo evidence, defect status and reports, on Firebase. Now exploring an AI agent that drafts findings from the evidence.</dd></div>
                 <div><dt>Impact</dt><dd>In use by the inspection team, with evidence and defects kept in one place.</dd></div>
               </dl>
@@ -676,6 +670,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
             </div>
           </div>
         </details>
+
         <details data-ill="ill-pnl" data-cat="bi">
           <summary><span class="thumb" data-fill="ill-pnl"></span><h3>Financial control tower &amp; real-time P&amp;L</h3><span class="cat">Enterprise BI</span><span class="kpi"><b>−83%</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
@@ -774,6 +769,27 @@ RETURN SWITCH( TRUE(),
               </dl>
               <div class="mets"><div class="met"><b>+42%</b><span>Feature adoption at 90 days</span></div><div class="met"><b>35+</b><span>Change champions trained</span></div><div class="met"><b>12</b><span>Units assessed</span></div></div>
               <div class="stack"><span>Power BI</span><span>Surveys + telemetry</span><span>Design Thinking</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details data-ill="ill-code" data-cat="ai">
+          <summary><span class="thumb" data-fill="ill-code"></span><h3>This portfolio, vibe-coded with Claude</h3><span class="cat">Vibe coding</span><span class="kpi"><b>Live</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="detail">
+            <div class="gallery">
+              <figure class="shot big"><img src="img/portfolio-1.jpg" width="1200" height="750" alt="Portfolio hero with flip-card photo" loading="lazy"></figure>
+              <figure class="shot"><img src="img/portfolio-2.jpg" width="1200" height="750" alt="Project index with thumbnails" loading="lazy"></figure>
+              <figure class="shot"><img src="img/portfolio-3.jpg" width="1200" height="750" alt="Contact section with message form" loading="lazy"></figure>
+            </div>
+            <div>
+              <dl>
+                <div><dt>The problem</dt><dd>My old site was a generated template that did not show who I am or what I build.</dd></div>
+                <div><dt>What I built</dt><dd>Designed and shipped this site end to end with Claude Code: flip-card hero, project index, a contact form wired to email with an anti-duplicate lock, and automatic publishing from GitHub.</dd></div>
+                <div><dt>Impact</dt><dd>Went from idea to a live, maintainable site I can keep improving in short conversations.</dd></div>
+              </dl>
+              <div class="mets"><div class="met"><b>1</b><span>Working session from blank page to live site</span></div><div class="met"><b>0</b><span>Build steps: plain HTML, CSS and JS</span></div><div class="met"><b>5 min</b><span>Anti-duplicate lock on the form</span></div></div>
+              <div class="stack"><span>Claude Code</span><span>HTML / CSS / JS</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Web3Forms</span></div>
+              <div class="links"><a class="lnk" href="https://github.com/diegopaz83/personal-diego-webpage" target="_blank" rel="noopener">View code ↗</a><a class="lnk" href="https://diegopaz83.github.io/personal-diego-webpage/" target="_blank" rel="noopener">Live demo ↗</a></div>
             </div>
           </div>
         </details>
@@ -952,6 +968,20 @@ RETURN SWITCH( TRUE(),
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+  // Mobile menu
+  var mb = document.getElementById('menu-btn'), mn = document.getElementById('site-nav');
+  var menu = function (on) { mn.classList.toggle('open', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  mb.addEventListener('click', function () { menu(!mn.classList.contains('open')); });
+  mn.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mn.classList.contains('open')) { menu(false); mb.focus(); } });
+
+  // Hero button opens the contact form
+  document.getElementById('hero-contact').addEventListener('click', function () {
+    var c = document.getElementById('cf-toggle');
+    if (c.getAttribute('aria-expanded') !== 'true') c.click();
+  });
 
   // Project filters
   var fbtns = document.querySelectorAll('.fbtn');
