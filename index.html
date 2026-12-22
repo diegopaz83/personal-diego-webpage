@@ -386,6 +386,27 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
   .ribbon .track, .located .globe svg { animation: none; }
   * { transition: none !important; }
 }
+/* Ask about Diego */
+.ask { padding: 96px 0; border-top: 1px solid var(--line); }
+.ask .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+.ask .note { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 16px; }
+.chat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.chat-log { height: 360px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 15px; line-height: 1.5; }
+.msg.bot { background: var(--bg); align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg.me { background: var(--deep); color: var(--deep-fg); align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg a { color: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
+.chip { font: 500 13px var(--body); border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+.chip:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chat-form { display: flex; gap: 8px; border-top: 1px solid var(--line); padding: 12px; }
+.chat-form input { flex: 1; font: 15px var(--body); padding: 10px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--ink); }
+.chat-form button { font: 600 14px var(--body); border: 0; border-radius: 99px; padding: 10px 18px; background: var(--deep); color: var(--deep-fg); cursor: pointer; }
+.chat-form button:hover { background: var(--accent); color: var(--on-accent); }
+.typing::after { content: "…"; animation: blink 1s steps(3) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+@media (max-width: 860px) { .ask .grid { grid-template-columns: 1fr; gap: 28px; } .chat-log { height: 320px; } }
+@media (prefers-reduced-motion: reduce) { .chat-log { scroll-behavior: auto; } .typing::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -513,7 +534,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top">© Diego Paz <small>AI · BI · Transformation</small></a>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a><a href="#values">Values</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a><a href="#values">Values</a><a href="#about">About</a><a href="#ask">Ask me</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -818,6 +839,25 @@ RETURN SWITCH( TRUE(),
       </ul>
     </div>
   </section>
+  <section class="ask" id="ask">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">Ask me</div>
+        <h2>Skip the CV. Just ask.</h2>
+        <p>Recruiters and clients ask me the same things: what I've built with AI, how I work, whether I can relocate. Type a question or pick one.</p>
+        <p class="note">Answers come from my own notes, written by me. No data leaves your browser.</p>
+      </div>
+      <div class="chat">
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <div class="chips" id="chatChips"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <label for="chatIn" class="sr-only" style="position:absolute;left:-9999px">Your question</label>
+          <input id="chatIn" type="text" maxlength="200" placeholder="e.g. What AI agents have you built?">
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="contact" id="contact">
@@ -1031,6 +1071,52 @@ RETURN SWITCH( TRUE(),
     } catch (e) {}
   };
   tick(); setInterval(tick, 30000);
+})();
+</script>
+<script>
+(function () {
+  var KB = [
+    { k: 'ai agent agents llm claude mcp gpt agente agentes ia built build construido', a: 'I build agents that work inside real systems. Example: Claude reading a Business Central ERP through MCP, so a wholesale team asks about orders from WhatsApp instead of opening the ERP. Another: an AI agent that classifies new regulations every day for a compliance consultancy. See <a href="#work">Selected work</a>.' },
+    { k: 'n8n automation workflow automatizacion flujos orchestration zapier make', a: 'n8n is my default for orchestration: scheduled ingestion, HTTP and scraping, an AI step with structured output, then a write to the system of record and an alert. I keep a human approval step wherever a mistake would be expensive.' },
+    { k: 'power bi dax powerbi bi dashboard tablero modelo model star schema semantic fabric reporte report', a: 'Power BI is home ground: star schemas, advanced DAX, row-level security, time intelligence and governed executive cockpits for finance, operations, sales and supply chain. I also rebuild messy models, for example replacing hundreds of junk measures with a clean, documented set.' },
+    { k: 'strategy roadmap estrategia adoption governance gobierno change cambio transformation transformacion digital', a: 'I start with governed data, then pick AI use cases by value and risk, run a pilot with a baseline, and scale only what moves a metric. Adoption is designed in from day one: champions, training and clear ownership.' },
+    { k: 'us usa united states relocate relocation visa move estados unidos reubicar mudarse remote remoto timezone zona horaria', a: 'Yes. I am open to relocating to the United States and to remote roles now. I work in UTC−5, which matches US Eastern time in winter and is one hour off in summer, and I work in English daily.' },
+    { k: 'english ingles language idioma spanish espanol bilingual bilingue', a: 'I work in English and Spanish. My clients span North and Latin America.' },
+    { k: 'experience years experiencia anos background career carrera trayectoria', a: '18+ years: electronic engineering, then industrial automation (SCADA, telemetry), then enterprise BI, agile delivery leadership, digital transformation, and now AI strategy and agents. See <a href="#career">Career path</a>.' },
+    { k: 'education degree master masters study estudios universidad university certification certificacion scrum pmp', a: 'Master’s in Digital Transformation & Business Development (University of Barcelona), Electronic Engineer (Universidad del Valle), licensed engineer in Colombia, Scrum Master and Product Owner (CertiProf), Design Thinking, PMBOK preparation, and Enterprise AI & ML Management. See <a href="#credentials">Credentials</a>.' },
+    { k: 'role roles hire hiring job position full time cargo empleo trabajo contratar looking busca', a: 'I am looking for AI strategy or digital transformation leadership roles (Head of AI, Director of Digital Transformation, Data & AI lead), and I also take consulting engagements. <a href="#contact">Send me a note</a> with the role.' },
+    { k: 'consulting consultoria engagement price pricing rate tarifa cost costo precio project proyecto', a: 'For consulting I usually start with a short paid diagnostic (2–3 weeks) that ends with a prioritized roadmap and one working pilot, then move to fixed-scope sprints. <a href="#contact">Tell me about your challenge</a> and I reply by email.' },
+    { k: 'stack tools tech technology herramientas tecnologias sql python javascript firebase code coding vibe', a: 'Daily stack: Power BI, DAX, SQL, Power Query, n8n, Claude and the Claude API, MCP, Google Apps Script, Firebase, HTML/CSS/JS. I vibe-code tools with Claude Code and ship them on GitHub. This site is one of them.' },
+    { k: 'industry industries sector sectors oil gas energy manufacturing industria fashion retail public', a: 'Oil & gas and energy, manufacturing and industrial plants, fashion wholesale and retail, construction, consulting and the public sector.' },
+    { k: 'contact email whatsapp linkedin contacto correo reach', a: 'Email <a href="mailto:diegopaz83@gmail.com">diegopaz83@gmail.com</a>, <a href="https://www.linkedin.com/in/diegopaz83" target="_blank" rel="noopener">LinkedIn</a>, or the <a href="#contact">form below</a>.' },
+    { k: 'lead leadership team equipo manage management liderazgo liderar people', a: 'I lead multidisciplinary teams with Scrum cadence and PMBOK-level cost, scope and risk control. My job is to translate between engineers and the C-suite and leave teams stronger than I found them.' },
+    { k: 'where location located based city ciudad colombia cali donde', a: 'I am based in Cali, Colombia (UTC−5), and open to relocating to the US.' },
+    { k: 'hi hello hola hey buenas', a: 'Hi! Ask me about AI agents, Power BI, n8n, my experience, or relocating to the US.' }
+  ];
+  var CHIPS = ['What AI agents have you built?', 'Can you relocate to the US?', 'How strong are you in Power BI?', 'How do you price consulting?'];
+  var log = document.getElementById('chatLog'), form = document.getElementById('chatForm'), input = document.getElementById('chatIn'), chips = document.getElementById('chatChips');
+  if (!log) return;
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' '); }
+  function answer(q) {
+    var w = norm(q).split(/\s+/).filter(function (x) { return x.length > 1; }), best = null, top = 0;
+    KB.forEach(function (e) {
+      var keys = e.k.split(' '), s = 0;
+      w.forEach(function (t) { keys.forEach(function (k) { if (t === k) s += 2; else if (t.length > 4 && k.length > 4 && (k.indexOf(t) === 0 || t.indexOf(k) === 0)) s += 1; }); });
+      if (s > top) { top = s; best = e; }
+    });
+    return best && top >= 2 ? best.a : 'Good question. I don’t have a written answer for that yet. <a href="#contact">Ask me directly</a> and I’ll reply by email.';
+  }
+  function add(html, who) { var d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ask(q) {
+    q = q.trim(); if (!q) return;
+    add(esc(q), 'me'); input.value = '';
+    var t = add('', 'bot typing');
+    setTimeout(function () { t.className = 'msg bot'; t.innerHTML = answer(q); log.scrollTop = log.scrollHeight; }, 450);
+  }
+  CHIPS.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c; b.onclick = function () { ask(c); }; chips.appendChild(b); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+  add('Hi, I’m Diego. Ask me anything about my work, or pick a question below.', 'bot');
 })();
 </script>
 </body>
