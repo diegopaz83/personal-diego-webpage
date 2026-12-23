@@ -80,6 +80,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Hero */
 .cta { display: inline-block; margin-top: 26px; padding: 14px 26px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 17px; text-decoration: none; transition: background .2s, color .2s; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.ctas .cta { margin-top: 0; }
+.cta.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.cta.ghost:hover { background: var(--ink); color: var(--bg); }
 .cta:hover { background: var(--ink); color: var(--bg); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: end; padding-block: 56px 48px; }
 .hero h1 { font-size: clamp(56px, 11vw, 168px); font-weight: 800; font-stretch: 112%; line-height: .9; letter-spacing: -0.035em; }
@@ -152,7 +156,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .idx summary h3 { font-size: clamp(22px, 2.6vw, 36px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; transition: transform .3s; }
 .idx summary .cat { font-size: 14px; color: var(--muted); }
 .idx summary .kpi { font-family: var(--mono); font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
-.idx summary .kpi b { background: var(--accent); color: var(--on-accent); padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+.idx summary .kpi b { white-space: nowrap; background: var(--accent); color: var(--on-accent); padding: 2px 8px; border-radius: 4px; font-weight: 500; }
 .thumb { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); transition: transform .3s, opacity .3s; }
 .thumb svg { display: block; width: 100%; height: 100%; }
 .plus { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); justify-self: end; transition: background .25s, border-color .25s; }
@@ -408,7 +412,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .msg.bot { background: var(--bg); align-self: flex-start; border-bottom-left-radius: 4px; }
 .msg.me { background: var(--deep); color: var(--deep-fg); align-self: flex-end; border-bottom-right-radius: 4px; }
 .msg a { color: inherit; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
+.chat .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
 .chip { font: 500 13px var(--body); border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
 .chip:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .chat-form { display: flex; gap: 8px; border-top: 1px solid var(--line); padding: 12px; }
@@ -447,6 +451,13 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .words figcaption b { display: block; }
 .words .av { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--mono); font-size: 14px; }
 @media (max-width: 860px) { .words .wrap { padding-block: 72px; } .words .grid { grid-template-columns: minmax(0, 1fr); } .words figure:first-child { padding: 30px 24px; } .words figure { padding: 24px; } }
+.vgrid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.vc { padding: 24px 0 28px; border-top: 1px solid var(--ink); }
+.vc h3 { font-size: clamp(21px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
+.vc p { margin-top: 10px; color: var(--muted); font-size: 16.5px; max-width: 50ch; }
+.values .wrap, .career .wrap, .words .wrap { padding-block: 84px; }
+.chat-log { height: 260px; }
+@media (max-width: 860px) { .vgrid { grid-template-columns: minmax(0, 1fr); } .vc { padding: 18px 0 20px; } .values .wrap, .career .wrap, .words .wrap { padding-block: 64px; } .chat-log { height: 240px; } .ask { padding: 64px 0; } }
 </style>
 </head>
 <body>
@@ -575,7 +586,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
   <div class="wrap">
     <a class="logo" href="#top">© Diego Paz <small>AI · BI · Transformation</small></a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i><i></i></button>
-    <nav id="site-nav" aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a><a href="#values">Values</a><a href="#about">About</a><a href="#ask">Ask me</a><a href="#contact">Contact</a></nav>
+    <nav id="site-nav" aria-label="Sections"><a href="#work">Work</a><a href="#ask">Ask me</a><a href="#career">Career</a><a href="#values">How I work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -589,13 +600,13 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
           <span>Digital Transformation Director &amp; Power BI Architect<small class="role-sub">AI agents · n8n automation · ERP integration · Vibe coding</small></span>
         </div>
         <p class="lede">I help companies stop arguing about numbers and <mark>put AI to work</mark>: governed data first, then agents and automations that take the busywork off people's desks. Engineer by training, builder by habit, change leader by choice.</p>
-        <a class="cta" id="hero-contact" href="#contact">Contact me</a>
+        <div class="ctas"><a class="cta" id="hero-contact" href="#contact">Contact me</a><a class="cta ghost" id="hero-cv" href="#contact">Request my CV</a></div>
       </div>
       <div class="portrait-wrap">
-        <div class="portrait flip" id="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip the photo to see Diego at the office">
+        <div class="portrait flip" id="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip the photo to see Diego at Rainbow Mountain, Peru">
           <div class="flip-inner">
-            <img class="face front" src="img/hero.jpg" width="640" height="800" alt="Diego Paz with arms raised in front of Rainbow Mountain, Peru">
-            <img class="face back" src="img/hero-pro.jpg" width="640" height="800" alt="Diego Paz in an office, arms crossed, smiling">
+            <img class="face front" src="img/hero-pro.jpg" width="640" height="800" alt="Diego Paz in an office, arms crossed, smiling">
+            <img class="face back" src="img/hero.jpg" width="640" height="800" alt="Diego Paz with arms raised in front of Rainbow Mountain, Peru">
           </div>
           <span class="flip-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 2.5v4.2h-4.2M6 21.5v-4.2h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
@@ -635,10 +646,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
           <button type="button" class="fbtn" data-f="transformation" aria-pressed="false">Transformation <i>2</i></button>
         </div>
       </div>
-      <div class="cols eyebrow"><span></span><span>Project</span><span>Field</span><span style="text-align:right">Headline result</span><span></span></div>
+      <div class="cols eyebrow"><span></span><span>Project</span><span>Field</span><span style="text-align:right">Result or status</span><span></span></div>
       <div class="idx">
         <details data-ill="ill-agent" data-cat="ai">
-          <summary><span class="thumb" data-fill="ill-agent"></span><h3>ERP-connected AI agent for sales orders</h3><span class="cat">AI Agents · MCP</span><span class="kpi"><b>ERP + LLM</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="thumb" data-fill="ill-agent"></span><h3>ERP-connected AI agent for sales orders</h3><span class="cat">AI Agents · MCP</span><span class="kpi"><b>Sandbox</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
             <div class="art" data-fill="ill-agent"></div>
             <div>
@@ -816,18 +827,38 @@ RETURN SWITCH( TRUE(),
     </div>
   </section>
 
+  <section class="ask" id="ask">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">Ask me</div>
+        <h2>Skip the CV. Just ask.</h2>
+        <p>What I've built with AI, how I work, whether I can relocate. Type a question or pick one.</p>
+        <p class="note">Prepared answers, not a live AI. No data leaves your browser.</p>
+      </div>
+      <div class="chat">
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <div class="chips" id="chatChips"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <label for="chatIn" class="sr-only" style="position:absolute;left:-9999px">Your question</label>
+          <input id="chatIn" type="text" maxlength="200" placeholder="e.g. What AI agents have you built?">
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="career" id="career">
     <div class="wrap">
       <div class="eyebrow">Career path</div>
       <h2 style="margin-top:10px">From circuits to boardrooms.</h2>
       <p class="intro">Engineering taught me how systems behave. Data taught me how to measure them. Leadership taught me how people change them. AI is how I put all three to work.</p>
       <ol class="steps">
-        <li class="step"><div class="k">Foundation</div><h3>Electronic engineering</h3><p>Universidad del Valle. Research on neural networks and fuzzy logic. Licensed engineer.</p></li>
-        <li class="step"><div class="k">Plant floor</div><h3>Industrial automation</h3><p>SCADA, plant historians and telemetry pipelines for continuous production lines.</p></li>
-        <li class="step"><div class="k">Data</div><h3>Enterprise BI</h3><p>Star schemas, advanced DAX and governed executive cockpits for finance and operations.</p></li>
-        <li class="step"><div class="k">Delivery</div><h3>Agile leadership</h3><p>Multidisciplinary teams, Scrum with PMBOK control, clients across the Americas.</p></li>
-        <li class="step"><div class="k">Transformation</div><h3>Digital transformation</h3><p>Master's from the University of Barcelona. Roadmaps, change and adoption with ROI.</p></li>
-        <li class="step"><div class="k">Now</div><h3>AI solutions &amp; agents</h3><p>Designing and building with AI: agents, n8n orchestration and vibe-coded tools with real business impact.</p></li>
+        <li class="step"><div class="k">2002 – 2008</div><h3>Electronic Engineer</h3><p>Universidad del Valle. Research on neural networks and fuzzy logic. Licensed engineer.</p></li>
+        <li class="step"><div class="k">2008 – 2011</div><h3>Project Engineer &amp; Software Developer</h3><p>Industrial automation: SCADA, plant historians and telemetry for production lines.</p></li>
+        <li class="step"><div class="k">2011 – 2012</div><h3>Risk Analyst Manager</h3><p>Risk frameworks and executive dashboards for critical infrastructure projects.</p></li>
+        <li class="step"><div class="k">2012 – 2019</div><h3>Planning Leader &amp; Project Manager</h3><p>Automation projects from scope to delivery in oil &amp; gas, pharma, food and manufacturing.</p></li>
+        <li class="step"><div class="k">2019 – today</div><h3>Innovation &amp; Digital Transformation Director</h3><p>Enterprise BI, Agile and OKRs. Master's from the University of Barcelona, 2020 – 2021.</p></li>
+        <li class="step"><div class="k">Current focus</div><h3>AI solutions &amp; agents</h3><p>Agents, ERP integrations and n8n workflows, designed and built hands-on.</p></li>
       </ol>
     </div>
   </section>
@@ -846,23 +877,13 @@ RETURN SWITCH( TRUE(),
 
   <section class="values" id="values">
     <div class="wrap">
-      <div class="eyebrow">Values</div>
-      <h2>What I stand for.</h2>
-      <div class="vlist">
-        <div class="v"><h3>One version of the numbers</h3><p>If two reports disagree, nobody decides. I build data that can be audited end to end, so every meeting starts from the same facts.</p></div>
-        <div class="v"><h3>People before platforms</h3><p>A dashboard nobody opens is a cost. I design for adoption from day one, with champions, training and clear ownership.</p></div>
-        <div class="v"><h3>Measure what matters</h3><p>Every project gets a baseline and a target. Success is a shorter close or a line that stops less, not a go-live date.</p></div>
-        <div class="v"><h3>Rigor at agile speed</h3><p>Sprint cadence with real cost, scope and risk control, so teams move fast and sponsors keep visibility.</p></div>
-      </div>
-      <div class="eyebrow" style="margin-top:64px">Strengths</div>
-      <div class="strengths">
-        <span><b>AI builder</b>: agents, n8n and vibe coding</span>
-        <span><b>Translator</b> between engineers and the C-suite</span>
-        <span><b>Systems thinker</b></span>
-        <span><b>Hands-on</b> with DAX, SQL and Power Query</span>
-        <span><b>Facilitator</b> of decisions</span>
-        <span><b>Mentor</b> who leaves teams stronger</span>
-        <span><b>Cross-cultural</b> delivery in the Americas</span>
+      <div class="eyebrow">Values &amp; strengths</div>
+      <h2>How I work.</h2>
+      <div class="vgrid">
+        <div class="vc"><h3>One version of the numbers</h3><p>If two reports disagree, nobody decides. I build data that can be audited end to end.</p></div>
+        <div class="vc"><h3>People before platforms</h3><p>A dashboard nobody opens is a cost. I design for adoption from day one, and leave teams able to run it.</p></div>
+        <div class="vc"><h3>Hands-on, end to end</h3><p>I define what gets built and why, then build it: DAX, SQL, Power Query, n8n and AI agents.</p></div>
+        <div class="vc"><h3>Translator by trade</h3><p>I turn engineering detail into executive decisions, with cost, scope and risk in plain sight.</p></div>
       </div>
     </div>
   </section>
@@ -900,25 +921,6 @@ RETURN SWITCH( TRUE(),
       </ul>
     </div>
   </section>
-  <section class="ask" id="ask">
-    <div class="wrap grid">
-      <div>
-        <div class="eyebrow">Ask me</div>
-        <h2>Skip the CV. Just ask.</h2>
-        <p>What I've built with AI, how I work, whether I can relocate. Type a question or pick one.</p>
-        <p class="note">Prepared answers, not a live AI. No data leaves your browser.</p>
-      </div>
-      <div class="chat">
-        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation"></div>
-        <div class="chips" id="chatChips"></div>
-        <form class="chat-form" id="chatForm" autocomplete="off">
-          <label for="chatIn" class="sr-only" style="position:absolute;left:-9999px">Your question</label>
-          <input id="chatIn" type="text" maxlength="200" placeholder="e.g. What AI agents have you built?">
-          <button type="submit">Ask</button>
-        </form>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="contact" id="contact">
@@ -930,7 +932,7 @@ RETURN SWITCH( TRUE(),
         <p class="lead">Tell me about your challenge, a project or a role. I read every message myself.</p>
         <div class="sig">
           <img class="contact-photo" src="img/contact.jpg" width="320" height="320" alt="Diego Paz smiling, wearing a yellow polo shirt" loading="lazy">
-          <div><b>Diego Paz</b><span>Digital Transformation &amp; Enterprise BI</span><span class="avail">Open to consulting &amp; leadership roles</span></div>
+          <div><b>Diego Paz</b><span>Digital Transformation Director &amp; Power BI Architect</span><span class="avail">Open to consulting &amp; leadership roles</span></div>
         </div>
       </div>
 
@@ -959,6 +961,7 @@ RETURN SWITCH( TRUE(),
             <label><input type="radio" name="topic" id="cf-t3" value="PMO leadership"><span>PMO leadership</span></label>
             <label><input type="radio" name="topic" id="cf-t4" value="Full-time role"><span>Full-time role</span></label>
             <label><input type="radio" name="topic" id="cf-t5" value="Other"><span>Other</span></label>
+            <label><input type="radio" name="topic" id="cf-t6" value="CV request"><span>CV request</span></label>
           </div>
         </fieldset>
         <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="4" placeholder="A few lines about your company, the problem and the timeline." required></textarea></div>
@@ -1008,10 +1011,14 @@ RETURN SWITCH( TRUE(),
   document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) menu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mn.classList.contains('open')) { menu(false); mb.focus(); } });
 
-  // Hero button opens the contact form
-  document.getElementById('hero-contact').addEventListener('click', function () {
-    var c = document.getElementById('cf-toggle');
-    if (c.getAttribute('aria-expanded') !== 'true') c.click();
+  // Hero buttons open the contact form; the CV one fills in the request
+  var openForm = function () { var c = document.getElementById('cf-toggle'); if (c.getAttribute('aria-expanded') !== 'true') c.click(); };
+  document.getElementById('hero-contact').addEventListener('click', openForm);
+  document.getElementById('hero-cv').addEventListener('click', function () {
+    openForm();
+    document.getElementById('cf-t6').checked = true;
+    var m = document.getElementById('cf-msg');
+    if (!m.value.trim()) m.value = 'Hi Diego, please send me your CV. The role or project is: ';
   });
 
   // Project filters
@@ -1151,6 +1158,7 @@ RETURN SWITCH( TRUE(),
 <script>
 (function () {
   var KB = [
+    { k: 'cv resume curriculum vitae hoja vida', a: 'I send my CV personally. Tap <a href="#contact">contact</a>, choose “CV request” and tell me about the role.' },
     { k: 'ai agent agents llm claude mcp gpt agente agentes ia built build construido', a: 'I build agents that work inside real systems. Example: Claude reading a Business Central ERP through MCP, so a wholesale team can ask about orders from WhatsApp instead of opening the ERP (in sandbox today). Another: an MVP where an AI agent classifies new regulations for a compliance consultancy. See <a href="#work">Selected work</a>.' },
     { k: 'n8n automation workflow automatizacion flujos orchestration zapier make', a: 'n8n is my default for orchestration: scheduled ingestion, HTTP and scraping, an AI step with structured output, then a write to the system of record and an alert. I keep a human approval step wherever a mistake would be expensive.' },
     { k: 'power bi dax powerbi bi dashboard tablero modelo model star schema semantic fabric reporte report', a: 'Power BI is home ground: star schemas, advanced DAX, row-level security, time intelligence and governed executive cockpits for finance, operations, sales and supply chain. I also rebuild messy models, for example replacing hundreds of junk measures with a clean, documented set.' },
