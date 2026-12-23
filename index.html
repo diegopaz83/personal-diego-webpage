@@ -433,6 +433,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .ask h2 { font-family: var(--display); font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.02em; margin: 12px 0 18px; }
 @media (max-width: 900px) { .orb { margin-left: -26px; } .orb canvas { width: 214px; height: 214px; } .orb-q { width: auto; flex: 1; min-width: 0; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .orb-q .t::after { animation: none; } }
+.sample-note { margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -672,7 +673,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
         </details>
 
         <details data-ill="ill-pnl" data-cat="bi">
-          <summary><span class="thumb" data-fill="ill-pnl"></span><h3>Financial control tower &amp; real-time P&amp;L</h3><span class="cat">Enterprise BI</span><span class="kpi"><b>−83%</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="thumb" data-fill="ill-pnl"></span><h3>Financial control tower &amp; real-time P&amp;L</h3><span class="cat">Enterprise BI <em class="ph-tag">Sample data</em></span><span class="kpi"><b>−83%</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
             <div class="art" data-fill="ill-pnl"></div>
             <div>
@@ -681,6 +682,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
                 <div><dt>What I built</dt><dd>An enterprise star schema on the SQL Server warehouse, with time-intelligence measures, automated budget variance and row-level security by executive role.</dd></div>
                 <div><dt>Impact</dt><dd>Board decisions now arrive more than a week earlier every month.</dd></div>
               </dl>
+              <p class="sample-note">Sample data. Figures and results shown here are illustrative.</p>
               <div class="mets"><div class="met"><b>−83%</b><span>Closing cycle, 12 days to 48 h</span></div><div class="met"><b>99.9%</b><span>Data accuracy</span></div><div class="met"><b>45+</b><span>C-suite users</span></div></div>
               <div class="stack"><span>Power BI Service</span><span>DAX</span><span>SQL DW</span><span>Power Query M</span><span>RLS</span></div>
               <details class="dax"><summary>View the DAX measure</summary><pre>Budget_Variance_% =
@@ -695,7 +697,7 @@ IF( NOT ISBLANK(Budget) &amp;&amp; Budget &gt; 0,
         </details>
 
         <details data-ill="ill-oee" data-cat="bi">
-          <summary><span class="thumb" data-fill="ill-oee"></span><h3>Plant OEE &amp; reliability cockpit</h3><span class="cat">Industrial &amp; IoT</span><span class="kpi"><b>+14.5%</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="thumb" data-fill="ill-oee"></span><h3>Plant OEE &amp; reliability cockpit</h3><span class="cat">Industrial &amp; IoT <em class="ph-tag">Sample data</em></span><span class="kpi"><b>+14.5%</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
             <div class="art" data-fill="ill-oee"></div>
             <div>
@@ -704,6 +706,7 @@ IF( NOT ISBLANK(Budget) &amp;&amp; Budget &gt; 0,
                 <div><dt>What I built</dt><dd>A cockpit reading directly from plant historians and PLC telemetry, with automated OEE, micro-stop Pareto and MTBF tracking.</dd></div>
                 <div><dt>Impact</dt><dd>Maintenance shifted from reactive repairs to predictive reliability.</dd></div>
               </dl>
+              <p class="sample-note">Sample data. Figures and results shown here are illustrative.</p>
               <div class="mets"><div class="met"><b>+14.5%</b><span>OEE on key lines</span></div><div class="met"><b>−32%</b><span>Unplanned downtime</span></div><div class="met"><b>−22%</b><span>Mean time to repair</span></div></div>
               <div class="stack"><span>Power BI</span><span>Historian</span><span>DirectQuery</span><span>Anomaly detection</span></div>
               <details class="dax"><summary>View the DAX measure</summary><pre>OEE_Score =
@@ -716,7 +719,7 @@ RETURN AvailabilityRate * PerformanceRate * QualityRate</pre></details>
         </details>
 
         <details data-ill="ill-pmo" data-cat="transformation">
-          <summary><span class="thumb" data-fill="ill-pmo"></span><h3>Enterprise PMO &amp; agile governance</h3><span class="cat">Strategy &amp; Governance</span><span class="kpi"><b>94%</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="thumb" data-fill="ill-pmo"></span><h3>Enterprise PMO &amp; agile governance</h3><span class="cat">Strategy &amp; Governance <em class="ph-tag">Sample data</em></span><span class="kpi"><b>94%</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
             <div class="art" data-fill="ill-pmo"></div>
             <div>
@@ -725,6 +728,7 @@ RETURN AvailabilityRate * PerformanceRate * QualityRate</pre></details>
                 <div><dt>What I built</dt><dd>An executive PMO suite joining velocity, sprint predictability and cycle time with earned value (CPI, SPI) and a live risk matrix.</dd></div>
                 <div><dt>Impact</dt><dd>Predictable delivery across North and Latin American clients.</dd></div>
               </dl>
+              <p class="sample-note">Sample data. Figures and results shown here are illustrative.</p>
               <div class="mets"><div class="met"><b>&lt;3.2%</b><span>Budget variance, from 18%</span></div><div class="met"><b>94%</b><span>Sprints on time</span></div><div class="met"><b>4.8/5</b><span>Client NPS</span></div></div>
               <div class="stack"><span>Power BI</span><span>Azure DevOps API</span><span>EVM</span><span>Alerts</span></div>
               <details class="dax"><summary>View the DAX measure</summary><pre>Cost_Performance_Index =
@@ -736,7 +740,7 @@ RETURN IF(ActualCost &gt; 0, DIVIDE(EarnedValue, ActualCost, 1), 1)</pre></detai
         </details>
 
         <details data-ill="ill-abc" data-cat="bi">
-          <summary><span class="thumb" data-fill="ill-abc"></span><h3>Working capital &amp; ABC inventory</h3><span class="cat">Supply Chain</span><span class="kpi"><b>−65%</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="thumb" data-fill="ill-abc"></span><h3>Working capital &amp; ABC inventory</h3><span class="cat">Supply Chain <em class="ph-tag">Sample data</em></span><span class="kpi"><b>−65%</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
             <div class="art" data-fill="ill-abc"></div>
             <div>
@@ -745,6 +749,7 @@ RETURN IF(ActualCost &gt; 0, DIVIDE(EarnedValue, ActualCost, 1), 1)</pre></detai
                 <div><dt>What I built</dt><dd>Dynamic ABC classification with days-of-inventory tracking and automated reorder warnings.</dd></div>
                 <div><dt>Impact</dt><dd>Purchasing, warehouse and finance planning from one model.</dd></div>
               </dl>
+              <p class="sample-note">Sample data. Figures and results shown here are illustrative.</p>
               <div class="mets"><div class="met"><b>−18%</b><span>Trapped capital in 9 months</span></div><div class="met"><b>−65%</b><span>Class A stockouts</span></div><div class="met"><b>91.8%</b><span>Forecast accuracy</span></div></div>
               <div class="stack"><span>Power BI</span><span>SQL Server</span><span>DAX windows</span><span>Dataflows</span></div>
               <details class="dax"><summary>View the DAX measure</summary><pre>ABC_Classification =
@@ -758,7 +763,7 @@ RETURN SWITCH( TRUE(),
         </details>
 
         <details data-ill="ill-radar" data-cat="transformation">
-          <summary><span class="thumb" data-fill="ill-radar"></span><h3>Digital maturity &amp; adoption diagnostic</h3><span class="cat">Transformation</span><span class="kpi"><b>+42%</b></span><span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="thumb" data-fill="ill-radar"></span><h3>Digital maturity &amp; adoption diagnostic</h3><span class="cat">Transformation <em class="ph-tag">Sample data</em></span><span class="kpi"><b>+42%</b></span><span class="plus" aria-hidden="true"></span></summary>
           <div class="detail">
             <div class="art" data-fill="ill-radar"></div>
             <div>
@@ -767,6 +772,7 @@ RETURN SWITCH( TRUE(),
                 <div><dt>What I built</dt><dd>A maturity framework from my master's research at the University of Barcelona, with gap analysis and adoption tracking by unit.</dd></div>
                 <div><dt>Impact</dt><dd>Rollouts became change programs with measurable adoption.</dd></div>
               </dl>
+              <p class="sample-note">Sample data. Figures and results shown here are illustrative.</p>
               <div class="mets"><div class="met"><b>+42%</b><span>Feature adoption at 90 days</span></div><div class="met"><b>35+</b><span>Change champions trained</span></div><div class="met"><b>12</b><span>Units assessed</span></div></div>
               <div class="stack"><span>Power BI</span><span>Surveys + telemetry</span><span>Design Thinking</span></div>
             </div>
