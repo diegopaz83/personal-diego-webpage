@@ -434,6 +434,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 @media (max-width: 900px) { .orb { margin-left: -26px; } .orb canvas { width: 214px; height: 214px; } .orb-q { width: auto; flex: 1; min-width: 0; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .orb-q .t::after { animation: none; } }
 .sample-note { margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+/* Testimonials */
+.words .wrap { padding-block: 104px; }
+.words h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1; margin-top: 10px; }
+.words .grid { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+.words figure { margin: 0; padding: 32px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.words figure:first-child { grid-row: span 2; padding: 44px; background: var(--deep); color: var(--deep-fg); border-color: transparent; }
+.words blockquote { margin: 0; font-size: 18px; line-height: 1.5; }
+.words figure:first-child blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.24; letter-spacing: -.01em; }
+.words figure:first-child mark { background: var(--accent); color: var(--on-accent); padding: 0 6px; border-radius: 4px; }
+.words figcaption { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 1.35; }
+.words figcaption b { display: block; }
+.words .av { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--mono); font-size: 14px; }
+@media (max-width: 860px) { .words .wrap { padding-block: 72px; } .words .grid { grid-template-columns: minmax(0, 1fr); } .words figure:first-child { padding: 30px 24px; } .words figure { padding: 24px; } }
 </style>
 </head>
 <body>
@@ -816,6 +829,18 @@ RETURN SWITCH( TRUE(),
         <li class="step"><div class="k">Transformation</div><h3>Digital transformation</h3><p>Master's from the University of Barcelona. Roadmaps, change and adoption with ROI.</p></li>
         <li class="step"><div class="k">Now</div><h3>AI solutions &amp; agents</h3><p>Designing and building with AI: agents, n8n orchestration and vibe-coded tools with real business impact.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="words" id="testimonials">
+    <div class="wrap">
+      <div class="eyebrow">Dummy quotes, layout preview</div>
+      <h2>In their words.</h2>
+      <div class="grid">
+          <figure><blockquote>“Before Diego, [process] took us [X days] and nobody trusted the numbers. <mark>Now it takes [Y hours]</mark> and we decide with one report.”</blockquote><figcaption><span class="av" aria-hidden="true">01</span><span><b>Client name</b>Role, company · dummy</span></figcaption></figure>
+          <figure><blockquote>“He understood the business first and built second. [Specific example of how he worked with the team].”</blockquote><figcaption><span class="av" aria-hidden="true">02</span><span><b>Manager name</b>Role, company · dummy</span></figcaption></figure>
+          <figure><blockquote>“When [difficult situation] happened, he had [solution] running in [time]. I would work with him again.”</blockquote><figcaption><span class="av" aria-hidden="true">03</span><span><b>Colleague name</b>Role, company · dummy</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
