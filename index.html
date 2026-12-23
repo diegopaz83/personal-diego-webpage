@@ -458,6 +458,38 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .values .wrap, .career .wrap, .words .wrap { padding-block: 84px; }
 .chat-log { height: 260px; }
 @media (max-width: 860px) { .vgrid { grid-template-columns: minmax(0, 1fr); } .vc { padding: 18px 0 20px; } .values .wrap, .career .wrap, .words .wrap { padding-block: 64px; } .chat-log { height: 240px; } .ask { padding: 64px 0; } }
+/* Liquid photo gallery */
+.human .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px 56px; align-items: start; padding-block: 84px; }
+.human .wrap > div:first-child { display: contents; }
+.human .txt { margin-top: 6px; max-width: 62ch; }
+.human .photos { grid-column: 1 / -1; }
+.photos.liquid { display: block !important; position: relative; height: 520px; border-radius: 26px; overflow: hidden; background: var(--accent); touch-action: pan-y; }
+.photos.liquid canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.photos.liquid figure { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lp { position: absolute; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+.lp:focus-visible { outline: 3px solid var(--accent); outline-offset: -8px; border-radius: 22px; }
+.lp-cap { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 600 14px var(--body); padding: 8px 14px; border-radius: 99px; background: rgba(20, 16, 14, .78); color: #fff; transition: background .35s, color .35s, font-size .35s; will-change: transform; }
+.lp-cap.on { background: var(--accent); color: var(--on-accent); font-size: 17px; }
+@media (max-width: 860px) { .human .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 64px; } .human .photos { margin-top: 12px; } .photos.liquid { height: 600px; border-radius: 22px; } .lp-cap { font-size: 13px; } .lp-cap.on { font-size: 15px; } }
+/* Liquid message button */
+.cbox { border-radius: 26px; }
+.cf-toggle { position: relative; overflow: hidden; min-height: 150px; padding: 0; display: block; isolation: isolate; }
+.cf-toggle canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.cf-layer { position: absolute; inset: 0; display: flex; align-items: flex-start; padding: 27px 116px 0 32px; }
+.cf-layer.wet { color: var(--on-accent); }
+.cf-layer.wet small { color: var(--on-accent); }
+.cf-t b { font-size: 27px; letter-spacing: -.01em; }
+.cf-t small { font-size: 15px; }
+.cf-fly { position: absolute; right: 30px; top: 50%; width: 60px; height: 60px; margin-top: -30px; border-radius: 50%; background: var(--deep-fg); color: var(--deep); display: grid; place-items: center; will-change: transform; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); }
+.cf-fly svg { grid-area: 1 / 1; transition: transform .55s cubic-bezier(.3, .7, .2, 1), opacity .3s; }
+.cf-fly .x { opacity: 0; transform: rotate(-90deg) scale(.5); }
+.cf-toggle[aria-expanded="true"] .cf-fly .plane { transform: translate(46px, -46px) scale(.6); opacity: 0; }
+.cf-toggle[aria-expanded="true"] .cf-fly .x { opacity: 1; transform: none; }
+.cbox.locked .cf-fly { display: none; }
+.cf-toggle:focus-visible { outline: 3px solid var(--deep-fg); outline-offset: -6px; border-radius: 24px; }
+.cf-inner .cform { padding-top: 26px; }
+@media (max-width: 860px) { .cbox { border-radius: 22px; } .cf-toggle { padding: 0; min-height: 158px; } .cf-layer { padding: 22px 92px 0 20px; } .cf-t b { font-size: 23px; } .cf-t small { font-size: 14px; } .cf-fly { right: 18px; width: 54px; height: 54px; margin-top: -27px; } }
+@media (prefers-reduced-motion: reduce) { .cf-fly svg, .lp-cap { transition: none; } }
 </style>
 </head>
 <body>
@@ -938,8 +970,8 @@ RETURN SWITCH( TRUE(),
 
       <div class="cbox" id="cf-box">
         <button class="cf-toggle" id="cf-toggle" type="button" aria-expanded="false" aria-controls="cf-panel">
-          <span class="cf-t"><b id="cf-title">Send me a message</b><small id="cf-sub">Takes less than a minute. I reply by email.</small></span>
-          <span class="plus" aria-hidden="true"></span>
+          <span class="cf-layer"><span class="cf-t"><b id="cf-title">Send me a message</b><small id="cf-sub">Takes less than a minute. I reply by email.</small></span></span>
+          <span class="cf-fly" aria-hidden="true"><svg class="plane" width="28" height="28" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6c-.7.3-.7 1.2 0 1.5l7 2.9 2.9 7c.3.7 1.300.7 1.500 0z" fill="currentColor"/><path d="M9.800 14 21.500 2.500" stroke="var(--deep-fg)" stroke-width="1.500"/></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></span>
         </button>
         <div class="cf-sent" id="cf-sent" role="status" aria-live="polite" hidden>
           <span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -1328,6 +1360,139 @@ RETURN SWITCH( TRUE(),
       if (t < IN + OUT) requestAnimationFrame(fr); else { f.remove(); busy = false; hover = false; }
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  function css(k) { return getComputedStyle(root).getPropertyValue(k).trim(); }
+  function fit(cv) { var d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, c = cv.getContext('2d'); cv.width = Math.round(w * d); cv.height = Math.round(h * d); c.setTransform(d, 0, 0, d, 0, 0); return { w: w, h: h, c: c }; }
+  function runner(el, step, draw) {
+    var raf = 0, prev = 0, acc = 0;
+    function loop(ms) { raf = requestAnimationFrame(loop); acc += Math.min(50, ms - (prev || ms)); prev = ms; while (acc >= 16) { step(ms / 1000); acc -= 16; } draw(ms / 1000); }
+    new IntersectionObserver(function (e) { var on = e[e.length - 1].isIntersecting; if (still) { draw(0); return; } if (on && !raf) { prev = 0; raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }).observe(el);
+  }
+
+  /* Photos: panels split by a living liquid seam. Gray at rest, color when chosen. */
+  (function () {
+    var box = document.querySelector('.photos'); if (!box) return;
+    var figs = [].slice.call(box.querySelectorAll('figure')), P = [
+      { fx: .74, fy: .42 }, { fx: .48, fy: .46 }, { fx: .7, fy: .4 }], M = 26, act = 2, touched = false, auto = 0;
+    var load = new IntersectionObserver(function (e) {
+      if (!e.some(function (x) { return x.isIntersecting; })) return; load.disconnect();
+      Promise.all(figs.map(function (f, i) { return new Promise(function (ok, no) { var m = new Image(); m.onload = function () { P[i].m = m; ok(); }; m.onerror = no; m.src = f.querySelector('img').getAttribute('src'); }); })).then(start, function () { box.classList.remove('liquid'); });
+    }, { rootMargin: '500px' });
+    box.classList.add('liquid'); load.observe(box);
+    function start() {
+      var cv = document.createElement('canvas'), v, col, tall, L, T; cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
+      var seams = [0, 1].map(function () { return { p: new Float32Array(M), v: new Float32Array(M) }; }), ptr = M / 2;
+      P.forEach(function (o, i) {
+        o.a = i === act ? 1 : 0;
+        o.b = document.createElement('button'); o.b.type = 'button'; o.b.className = 'lp'; o.b.setAttribute('aria-label', 'Show photo: ' + figs[i].querySelector('figcaption').textContent);
+        o.c = document.createElement('span'); o.c.className = 'lp-cap'; o.c.setAttribute('aria-hidden', 'true'); o.c.textContent = figs[i].querySelector('figcaption').textContent;
+        box.appendChild(o.b); box.appendChild(o.c);
+        o.b.addEventListener('click', function () { touched = true; choose(i); });
+        o.b.addEventListener('focus', function () { if (o.b.matches(':focus-visible')) { touched = true; choose(i); } });
+      });
+      function layout() {
+        var main, side;
+        if (tall) { main = act === 2 ? Math.min(L * .5, T * .6) : Math.min(L * .6, T * 1.33); side = (L - main) / 2; } else { side = L * .17; main = L - 2 * side; }
+        var w = P.map(function (o, i) { return i === act ? main : side; }), s0 = w[0], s1 = w[0] + w[1], at = [0, s0, s1, L];
+        P.forEach(function (o, i) { var st = o.b.style, a = at[i], n = at[i + 1] - a; st.left = (tall ? 0 : a) + 'px'; st.top = (tall ? a : 0) + 'px'; st.width = (tall ? T : n) + 'px'; st.height = (tall ? n : T) + 'px'; o.b.setAttribute('aria-pressed', i === act ? 'true' : 'false'); o.c.classList.toggle('on', i === act); });
+        seams[0].t = s0; seams[1].t = s1;
+      }
+      function snap() { seams.forEach(function (s) { s.p.fill(s.t); s.v.fill(0); }); P.forEach(function (o, i) { o.a = i === act ? 1 : 0; }); }
+      function size() { v = fit(cv); col = css('--accent'); tall = v.w < 700; L = tall ? v.h : v.w; T = tall ? v.w : v.h; layout(); snap(); draw(0); }
+      function choose(i) { if (i === act) return; act = i; layout(); if (still) { snap(); draw(0); } }
+      function step() {
+        seams.forEach(function (s) {
+          for (var i = 0; i < M; i++) {
+            var l = s.p[Math.max(0, i - 1)], r = s.p[Math.min(M - 1, i + 1)], z = (i - ptr) / 5;
+            s.v[i] = (s.v[i] + (s.t - s.p[i]) * (.007 + .016 * Math.exp(-z * z)) + (l + r - 2 * s.p[i]) * .22) * .875;
+          }
+          for (i = 0; i < M; i++) s.p[i] += s.v[i];
+        });
+        P.forEach(function (o, i) { o.a += ((i === act ? 1 : 0) - o.a) * .07; });
+      }
+      function edge(s, k, side, t) {
+        var wob = still ? 0 : Math.sin(k * .42 + t * 1.5) * 4 + Math.sin(k * .19 - t * 1.1) * 3;
+        return s.p[k] + wob + side * (4 + Math.min(16, Math.abs(s.v[k]) * .9) + (still ? 0 : Math.sin(k * .3 + t * 1.2) * 1.6));
+      }
+      function trace(c, s, side, t, back) {
+        for (var n = 0; n < M; n++) { var k = back ? M - 1 - n : n, a = edge(s, k, side, t), b = k / (M - 1) * T; if (tall) c.lineTo(b, a); else c.lineTo(a, b); }
+      }
+      function mean(s) { var m = 0; for (var i = 0; i < M; i++) m += s.p[i]; return m / M; }
+      function draw(t) {
+        var c = v.c, at = [0, mean(seams[0]), mean(seams[1]), L]; c.fillStyle = col; c.fillRect(0, 0, v.w, v.h);
+        P.forEach(function (o, i) {
+          c.save(); c.beginPath();
+          if (i) trace(c, seams[i - 1], 1, t, false); else { c.moveTo(0, 0); if (tall) c.lineTo(T, 0); else c.lineTo(0, T); }
+          if (i < 2) trace(c, seams[i], -1, t, true); else if (tall) { c.lineTo(T, L); c.lineTo(0, L); } else { c.lineTo(L, T); c.lineTo(L, 0); }
+          c.closePath(); c.clip();
+          var fx = o.fx + (i === 2 ? (.5 - o.fx) * o.a : 0), a = i ? Math.min.apply(null, seams[i - 1].p) - 8 : 0, n = (i < 2 ? Math.max.apply(null, seams[i].p) + 8 : L) - a, x = tall ? 0 : a, y = tall ? a : 0, w = tall ? T : n, h = tall ? n : T;
+          var z = Math.max(w / o.m.width, h / o.m.height) * (1 + (1 - o.a) * .08), iw = o.m.width * z, ih = o.m.height * z;
+          c.drawImage(o.m, x + Math.min(0, Math.max(w - iw, w / 2 - iw * fx)), y + Math.min(0, Math.max(h - ih, h / 2 - ih * o.fy)), iw, ih);
+          if (o.a < .99) { c.globalCompositeOperation = 'saturation'; c.fillStyle = 'rgba(128,128,128,' + (1 - o.a) + ')'; c.fillRect(x, y, w, h); c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(20,16,14,' + (1 - o.a) * .22 + ')'; c.fillRect(x, y, w, h); }
+          c.restore();
+          var cx = tall ? 18 : at[i] + 20, cy = tall ? at[i + 1] - 50 : T - 58;
+          o.c.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+        });
+      }
+      box.addEventListener('pointermove', function (e) {
+        var r = box.getBoundingClientRect(), a = tall ? e.clientY - r.top : e.clientX - r.left, b = tall ? e.clientX - r.left : e.clientY - r.top;
+        ptr = b / T * (M - 1); if (e.pointerType === 'touch') return;
+        touched = true;
+        seams.forEach(function (s) { var k = Math.round(ptr), mv = tall ? e.movementY : e.movementX; if (k >= 0 && k < M && Math.abs(s.p[k] - a) < 50) for (var j = -3; j <= 3; j++) if (s.v[k + j] !== undefined) s.v[k + j] += Math.max(-9, Math.min(9, mv * .5)) * (1 - Math.abs(j) / 4); });
+        choose(a < seams[0].t ? 0 : a < seams[1].t ? 1 : 2);
+      }, { passive: true });
+      var ro = 0; addEventListener('resize', function () { cancelAnimationFrame(ro); ro = requestAnimationFrame(function () { if (box.clientWidth !== v.w || box.clientHeight !== v.h) size(); }); });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { col = css('--accent'); draw(0); });
+      size(); runner(box, step, draw);
+      if (!still) new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return; o.disconnect();
+        var id = setInterval(function () { if (touched || ++auto > 3) { clearInterval(id); return; } ptr = Math.random() * M; choose((act + 1) % 3); }, 2600);
+      }, { threshold: .5 }).observe(box);
+    }
+  })();
+
+  /* Message button: a paper plane floating on liquid. It fills on hover and drains when open. */
+  (function () {
+    var tog = document.getElementById('cf-toggle'); if (!tog) return;
+    var dry = tog.querySelector('.cf-layer'), wet = dry.cloneNode(true), fly = tog.querySelector('.cf-fly'), cbox = document.getElementById('cf-box');
+    wet.classList.add('wet'); wet.setAttribute('aria-hidden', 'true');
+    [].forEach.call(wet.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); }); tog.insertBefore(wet, fly);
+    new MutationObserver(function () { wet.innerHTML = dry.innerHTML.replace(/ id="[^"]*"/g, ''); }).observe(dry, { childList: true, characterData: true, subtree: true });
+    var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); tog.insertBefore(cv, tog.firstChild);
+    var v, col, N = 40, h = new Float32Array(N), u = new Float32Array(N), lev = .3, lv = 0, hover = false, lastY = scrollY;
+    function size() { v = fit(cv); col = css('--accent'); draw(0); }
+    function open() { return tog.getAttribute('aria-expanded') === 'true'; }
+    function goal() { return cbox.classList.contains('locked') ? .12 : open() ? .1 : hover ? 1.25 : .22; }
+    function poke(x, f) { var k = Math.round(x / v.w * (N - 1)); for (var j = -3; j <= 3; j++) if (u[k + j] !== undefined) u[k + j] += f * (1 - Math.abs(j) / 4); }
+    function step() {
+      for (var i = 0; i < N; i++) { var l = h[Math.max(0, i - 1)], r = h[Math.min(N - 1, i + 1)]; u[i] = (u[i] - h[i] * .02 + (l + r - 2 * h[i]) * .2) * .965; }
+      for (i = 0; i < N; i++) h[i] = Math.max(-26, Math.min(26, h[i] + u[i]));
+      lv = (lv + (goal() - lev) * .014) * .89; lev += lv;
+    }
+    function surf(k, t) { return v.h * (1 - lev) + h[k] + (still ? 0 : Math.sin(k * .32 + t * 1.9) * 4 + Math.sin(k * .15 - t * 1.3) * 3); }
+    function draw(t) {
+      if (still) lev = goal();
+      var c = v.c, pts = [], k; c.clearRect(0, 0, v.w, v.h);
+      c.globalAlpha = .35; c.fillStyle = col; c.beginPath(); c.moveTo(0, v.h); for (k = 0; k < N; k++) c.lineTo(k / (N - 1) * v.w, surf(k, t + 1.6) - 7); c.lineTo(v.w, v.h); c.fill();
+      c.globalAlpha = 1; c.beginPath(); c.moveTo(0, v.h); for (k = 0; k < N; k++) { var x = k / (N - 1) * v.w, y = surf(k, t); c.lineTo(x, y); pts.push(x.toFixed(1) + 'px ' + y.toFixed(1) + 'px'); } c.lineTo(v.w, v.h); c.fill();
+      wet.style.clipPath = 'polygon(0 100%,' + pts.join(',') + ',100% 100%)';
+      var kx = Math.round((v.w - fly.offsetWidth / 2 - 24) / v.w * (N - 1)), s = surf(kx, t), slope = surf(Math.min(N - 1, kx + 2), t) - surf(kx - 2, t), bob = open() ? 0 : Math.max(-10, Math.min(10, (s - v.h * .74) * .3));
+      fly.style.transform = 'translateY(' + bob.toFixed(1) + 'px) rotate(' + (open() ? 0 : Math.max(-16, Math.min(16, slope * 1.3))).toFixed(1) + 'deg)';
+    }
+    tog.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { hover = true; poke(e.offsetX, 5); } });
+    tog.addEventListener('pointerleave', function () { hover = false; });
+    tog.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') poke(e.clientX - tog.getBoundingClientRect().left, Math.max(-2, Math.min(2, (e.movementY || 0) * .25 + Math.abs(e.movementX || 0) * .08))); }, { passive: true });
+    tog.addEventListener('focus', function () { if (tog.matches(':focus-visible')) hover = true; });
+    tog.addEventListener('blur', function () { hover = false; });
+    tog.addEventListener('click', function (e) { hover = false; poke(e.detail ? e.clientX - tog.getBoundingClientRect().left : v.w / 2, 14); if (still) draw(0); });
+    addEventListener('scroll', function () { var d = scrollY - lastY; lastY = scrollY; if (!still && v) poke(Math.random() * v.w, Math.max(-3, Math.min(3, d * .04))); }, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!v || tog.clientWidth !== v.w || tog.clientHeight !== v.h) size(); }).observe(tog); else addEventListener('resize', size);
+    size(); runner(tog, step, draw);
+  })();
 })();
 </script>
 </body>
